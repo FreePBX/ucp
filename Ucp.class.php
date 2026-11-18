@@ -1110,6 +1110,7 @@ class Ucp implements \BMO {
 		if(empty($user["id"])) {
 			return false;
 		}
+		ini_set('session.use_strict_mode', '1');
 		session_id(trim((string) $session));
 		session_start();
 		$token = bin2hex(openssl_random_pseudo_bytes(16));
@@ -1136,7 +1137,7 @@ class Ucp implements \BMO {
 	 * @param {string} $token The token name
 	 */
 	public function getToken($token) {
-		if(!empty($this->tokenCache)) {
+		if (is_array($this->tokenCache) && isset($this->tokenCache['session']) && $this->tokenCache['session'] === $token) {
 			return $this->tokenCache;
 		}
 		$expire = $this->FreePBX->Config->get("UCPSESSIONTIMEOUT");
@@ -1144,7 +1145,7 @@ class Ucp implements \BMO {
 			$this->expireAllUserSessions($expire);
 		}
 
-		$sql = "SELECT uid, address FROM ucp_sessions WHERE session = :token";
+		$sql = "SELECT session, uid, address FROM ucp_sessions WHERE session = :token";
 		$sth = $this->db->prepare($sql);
 		$sth->execute([':token' => $token]);
 		$this->tokenCache = $sth->fetch(\PDO::FETCH_ASSOC);

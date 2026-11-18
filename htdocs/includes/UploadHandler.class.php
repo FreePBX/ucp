@@ -159,6 +159,7 @@ class UploadHandler {
     }
 
     protected function get_user_id() {
+        @ini_set('session.use_strict_mode', '1');
         @session_start();
         $id = session_id();
         @session_write_close();
