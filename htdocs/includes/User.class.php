@@ -229,25 +229,40 @@ class User {
 	 * @return bool True if username and password matched, otherwise false
 	 */
 	public function login($username, $password, $remember = false, $directlogin = false) {
-		if (!empty($username) && !empty($password) && $this->_authenticate($username, $password, $directlogin)) {
-			if (!$this->_checkToken()) {
-				$this->token = $this->_generateToken();
-				$this->_storeToken($this->token);
-				if ($remember) {
-					if (!$this->_setCookie($this->token)) {
-						//this doesnt really matter but for sanity sakes it makes me feel better
-						$remember = false;
-					}
-				}
-				return true;
-			}
-			else {
-				return true;
-			}
-		}
-		else {
+		if (empty($username) || empty($password) || !$this->_authenticate($username, $password, $directlogin)) {
 			return false;
 		}
+
+		// Password success is a new login. Do not keep a token that was already in the session or cookie.
+		$authenticatedUid = $this->uid;
+		$this->UCP->Session->rotate();
+
+		$existing = $this->UCP->Session->token;
+		if (!empty($existing)) {
+			$this->UCP->FreePBX->Ucp->expireUserSession($existing);
+			$this->UCP->Session->token = null;
+		}
+
+		$cookieToken = $_COOKIE[$this->remembermeCookieName] ?? '';
+		if ($cookieToken !== '') {
+			$cookieSession = ($cookieToken === $existing) ? [] : $this->UCP->FreePBX->Ucp->getToken($cookieToken);
+			$sameUser = !empty($cookieSession['uid']) && (string) $cookieSession['uid'] === (string) $authenticatedUid;
+			if (!$sameUser) {
+				if ($cookieToken !== $existing) {
+					$this->UCP->FreePBX->Ucp->expireUserSession($cookieToken);
+				}
+				$this->_deleteCookie();
+			}
+		}
+
+		$this->uid = $authenticatedUid;
+		$this->user = null;
+		$this->token = $this->_generateToken();
+		$this->_storeToken($this->token);
+		if ($remember && !$this->_setCookie($this->token)) {
+			$remember = false;
+		}
+		return true;
 	}
 
 	/**

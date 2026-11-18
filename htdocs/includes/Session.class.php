@@ -114,8 +114,31 @@ class Session extends UCP {
 		return true;
 	}
 
+	/**
+	 * Replace the current session id and delete the previous session.
+	 * Call this after authentication succeeds.
+	 *
+	 * @return bool True when a new id was issued
+	 */
+	public function rotate() {
+		if (headers_sent()) {
+			return false;
+		}
+		$this->startSession();
+		if (session_status() !== PHP_SESSION_ACTIVE) {
+			return false;
+		}
+		$ok = session_regenerate_id(true);
+		session_write_close();
+		return $ok;
+	}
+
 	private function startSession() {
+		if (session_status() === PHP_SESSION_ACTIVE) {
+			return;
+		}
 		if (!headers_sent()) {
+			ini_set('session.use_strict_mode', '1');
 			session_start();
 		}
 	}
