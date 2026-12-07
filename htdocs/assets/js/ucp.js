@@ -222,6 +222,20 @@ var UCPC = Class.extend({
 	setupLogin: function() {
 		var $this = this;
 		var btn = $("#btn-login"), fbtn = $("#btn-forgot");
+		var $rememberInfo = $(".remember-me-info");
+		if ($rememberInfo.length && typeof $rememberInfo.popover === "function") {
+			$rememberInfo.popover({
+				container: "body",
+				trigger: "click",
+				placement: "bottom"
+			});
+			$(document).on("click.rememberMeInfo", function(e) {
+				if (!$(e.target).closest(".remember-me-info, .popover").length) {
+					$rememberInfo.popover("hide");
+				}
+			});
+		}
+
 		$(".action-switch span").click(function() {
 			var hide = $(this).data("hide"), show = $(this).data("show");
 			$("." + show).show();
