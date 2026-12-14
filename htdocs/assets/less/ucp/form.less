@@ -317,6 +317,21 @@ fieldset[disabled] {
     justify-content: center;
     align-items: center;
 }
+// v17 off state was .btn-default.active (grey). v18 toggle-off is .btn-secondary
+// and never gets .active, so reuse those colours here instead of per file.
+.toggle > .toggle-group > .toggle-off {
+	color: #333;
+	background-color: #e6e6e6;
+	border-color: #adadad;
+}
+// Library hover uses Bootstrap primary blue. Use the same green as .btn-primary:hover.
+.toggle:hover > .toggle-group > .toggle-on,
+.toggle:focus > .toggle-group > .toggle-on {
+	color: #fff;
+	background-color: @ucp-hover-background-color;
+	border-color: @main_color;
+	opacity: 0.8;
+}
 .tab-content .fade:not(.show) {
     opacity: 1;
 }
