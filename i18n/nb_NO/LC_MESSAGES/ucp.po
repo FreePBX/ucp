@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-07-09 03:13-0400\n"
+"POT-Creation-Date: 2026-12-15 01:47-0500\n"
 "PO-Revision-Date: 2015-08-30 14:46+0200\n"
 "Last-Translator: Vidar Skjelanger <vidar@unimicro.no>\n"
 "Language-Team: Norwegian Bokmål <http://weblate.freepbx.org/projects/freepbx/"
@@ -186,7 +186,7 @@ msgstr ""
 msgid "Assign UCP Template"
 msgstr ""
 
-#: Ucp.class.php:1217
+#: Ucp.class.php:1218
 #, php-format
 msgid ""
 "Asterisk home dir (%s) doesn't exist, and, ASTSPOOLDIR doesn't exist. "
@@ -339,13 +339,13 @@ msgstr ""
 msgid "Display Name"
 msgstr "Visningsnavn"
 
-#: Ucp.class.php:1378
+#: Ucp.class.php:1379
 #, php-format
 msgid "Don't know what %s is"
 msgstr ""
 
-#: Ucp.class.php:298 Ucp.class.php:326 Ucp.class.php:1172 Ucp.class.php:1176
-#: Ucp.class.php:1180 Ucp.class.php:1184
+#: Ucp.class.php:298 Ucp.class.php:326 Ucp.class.php:1173 Ucp.class.php:1177
+#: Ucp.class.php:1181 Ucp.class.php:1185
 msgid "Done"
 msgstr "Ferdig"
 
@@ -404,7 +404,7 @@ msgstr ""
 msgid "Failed to install %s due to the following conflicting module(s): %s"
 msgstr ""
 
-#: Ucp.class.php:1294
+#: Ucp.class.php:1295
 #, php-format
 msgid "Failed to run: '%s'"
 msgstr ""
@@ -445,19 +445,19 @@ msgstr "GHI"
 msgid "General"
 msgstr ""
 
-#: Ucp.class.php:1182
+#: Ucp.class.php:1183
 msgid "Generating Main CSS..."
 msgstr "Genererer hoved-CSS..."
 
-#: Ucp.class.php:1178
+#: Ucp.class.php:1179
 msgid "Generating Main Scripts..."
 msgstr "Genererer hovedscript..."
 
-#: Ucp.class.php:1174
+#: Ucp.class.php:1175
 msgid "Generating Module CSS..."
 msgstr "Genererer modul-CSS..."
 
-#: Ucp.class.php:1170
+#: Ucp.class.php:1171
 msgid "Generating Module Scripts..."
 msgstr "Genererer modulscript..."
 
@@ -731,7 +731,7 @@ msgstr "Nullstill passord"
 msgid "Restart Tour"
 msgstr ""
 
-#: Ucp.class.php:1233
+#: Ucp.class.php:1234
 #, php-format
 msgid "Running (Uptime: %s)"
 msgstr ""
@@ -821,7 +821,7 @@ msgstr ""
 msgid "Something went wrong removing the dashboard"
 msgstr ""
 
-#: Ucp.class.php:1289
+#: Ucp.class.php:1290
 #, php-format
 msgid "Started UCP Node Server. PID is %s"
 msgstr ""
@@ -831,7 +831,7 @@ msgstr ""
 msgid "Started with PID %s!"
 msgstr ""
 
-#: Ucp.class.php:1260
+#: Ucp.class.php:1261
 msgid "Starting UCP Node Server..."
 msgstr ""
 
@@ -839,11 +839,11 @@ msgstr ""
 msgid "Starting new UCP Node Process..."
 msgstr ""
 
-#: Ucp.class.php:1362
+#: Ucp.class.php:1363
 msgid "Stopped UCP Node Server"
 msgstr ""
 
-#: Ucp.class.php:1331
+#: Ucp.class.php:1332
 msgid "Stopping UCP Node Server"
 msgstr ""
 
@@ -1035,29 +1035,29 @@ msgstr "UCP"
 msgid "UCP Admin"
 msgstr "UCP Admin"
 
-#: Ucp.class.php:1224
+#: Ucp.class.php:1225
 msgid "UCP Daemon"
 msgstr ""
 
-#: Ucp.class.php:1227
+#: Ucp.class.php:1228
 msgid "UCP Node Disabled in Advanced Settings."
 msgstr ""
 
-#: Ucp.class.php:1366
+#: Ucp.class.php:1367
 #, php-format
 msgid "UCP Node Server Failed: %s"
 msgstr ""
 
-#: Ucp.class.php:1254
+#: Ucp.class.php:1255
 #, php-format
 msgid "UCP Node Server has already been running on PID %s for %s"
 msgstr ""
 
-#: Ucp.class.php:1324
+#: Ucp.class.php:1325
 msgid "UCP Node Server is not running"
 msgstr ""
 
-#: Ucp.class.php:1235
+#: Ucp.class.php:1236
 msgid "UCP Node is not running"
 msgstr ""
 
@@ -1090,7 +1090,7 @@ msgstr ""
 msgid "Unable to send Password Reset Email"
 msgstr ""
 
-#: Ucp.class.php:1224
+#: Ucp.class.php:1225
 msgid "Unknown"
 msgstr ""
 
