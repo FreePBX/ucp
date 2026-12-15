@@ -50,7 +50,9 @@
 						</tr>
 						<?php if(!$hideLogin) { ?>
 						<tr class="lshow remember-me">
-							<td class="text"><?php echo _('Remember Me')?></td>
+							<td class="text"><?php echo _('Remember Me')?>
+								<button type="button" class="remember-me-info" aria-label="<?php echo _('About Remember Me')?>" data-toggle="popover" data-trigger="click" data-placement="bottom" title="<?php echo _('Remember Me')?>" data-content="<?php echo htmlspecialchars(_('Remember Me lets you connect quickly the next time you open your web browser from the same internet address without logging out of your previous session. Remember Me does this by saving a small cookie on your machine but does not save your username or password directly.'), ENT_QUOTES, 'UTF-8')?>"><i class="fa fa-info-circle" aria-hidden="true"></i></button>
+							</td>
 							<td id="rm-checkbox" class="checkbox-c">
 								<div class="onoffswitch">
 								    <input type="checkbox" name="rememberme" class="onoffswitch-checkbox" id="rememberme">
